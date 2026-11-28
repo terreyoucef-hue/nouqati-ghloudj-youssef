@@ -8,7 +8,7 @@
 <title>نقاطي – غلوج يوسف</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root{
@@ -18,6 +18,14 @@
   --gold:#f5c451; --red:#fb7185; --redsoft:rgba(251,113,133,.14);
   --card:#0a3d34; --input:rgba(0,0,0,.28); --shadow:0 18px 50px rgba(0,0,0,.45);
   --grad:linear-gradient(135deg,#34d399,#0d9488);
+  /* Design tokens (unified system) */
+  --font-display:'Cairo',system-ui,sans-serif;
+  --font-body:'IBM Plex Sans Arabic','Cairo',system-ui,sans-serif;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-8:48px;
+  --r-sm:10px; --r-md:14px; --r-lg:18px; --r-xl:26px;
+  --tap:44px;
+  --ease-spring:cubic-bezier(.34,1.45,.5,1);
+  --ease-out:cubic-bezier(.22,.8,.3,1);
 }
 html.light{
   --bg:#e9f5f0; --bg2:#d8ece3; --panel:#ffffff; --panel2:#f2f8f5;
@@ -28,20 +36,21 @@ html.light{
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:'Cairo',system-ui,sans-serif;color:var(--ink);min-height:100vh;
+body{margin:0;font-family:var(--font-body);color:var(--ink);min-height:100vh;
   background:
     radial-gradient(900px 500px at 85% -10%, rgba(45,212,191,.28), transparent 60%),
     radial-gradient(800px 600px at 0% 110%, rgba(16,185,129,.22), transparent 60%),
     linear-gradient(160deg,var(--bg),var(--bg2));
   background-attachment:fixed;}
 button,[role="button"],select,input,textarea{font-family:inherit}
-button,select,input:not([type=checkbox]){min-height:2.4rem}
+button,select,input:not([type=checkbox]){min-height:2.75rem}
 a{color:var(--acc2)}
-h1,h2,h3{margin:0}
+h1,h2,h3{margin:0;font-family:var(--font-display)}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 .hidden{display:none!important}
 
 /* ---------- Landing ---------- */
-#landing{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+#landing{min-height:100vh}
 .land-card{width:min(460px,100%);background:var(--panel);border:1px solid var(--line);border-radius:26px;
   padding:34px 26px 26px;text-align:center;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
 .logo-badge{width:78px;height:78px;margin:0 auto 16px;border-radius:22px;background:var(--grad);
@@ -61,7 +70,7 @@ h1,h2,h3{margin:0}
 .btn.block{width:100%}
 .btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
 .btn.ghost:hover{box-shadow:none}
-.btn.small{padding:6px 14px;font-size:.88rem;min-height:2.5rem;border-radius:11px}
+.btn.small{padding:6px 14px;font-size:.88rem;min-height:2.75rem;border-radius:11px}
 .btn.danger{background:linear-gradient(135deg,#f43f5e,#e11d48)}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
 .land-note{color:var(--ink3);font-size:.78rem;margin-top:14px}
@@ -78,7 +87,7 @@ h1,h2,h3{margin:0}
 .topbar .sp{flex:1}
 .clock{text-align:center;color:var(--ink2);font-size:.8rem;line-height:1.5}
 .clock b{color:var(--ink);font-size:.95rem}
-.iconbtn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);
+.iconbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);
   cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .iconbtn svg{width:20px;height:20px;stroke:currentColor}
 nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
@@ -107,7 +116,7 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}
 th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
 th{color:var(--ink2);font-size:.8rem;font-weight:800;background:var(--panel2)}
 td input.mark{width:74px;background:var(--input);border:1px solid var(--line);border-radius:9px;color:var(--ink);
-  padding:6px 8px;text-align:center;font-weight:800;min-height:2.3rem}
+  padding:6px 8px;text-align:center;font-weight:800;min-height:2.75rem}
 td input.mark:focus{outline:2px solid var(--acc)}
 td input.mark.bad{border-color:var(--red);background:var(--redsoft)}
 .avg{font-weight:900}
@@ -153,30 +162,91 @@ details.cls .body{padding:0 14px 14px}
 #printArea .cert-name{font-size:25pt;font-weight:900;margin:12px 0}
 #printArea .cert-line{font-size:14.5pt;line-height:2.2;margin:4px 0}
 #printArea .cert-sign{margin-top:48px;text-align:left;font-weight:700;line-height:2;font-size:12.5pt}
+
+/* ---------- Hero (animated landing) ---------- */
+.hero{position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:56px 20px 44px;text-align:center}
+.hero::before{content:"";position:absolute;inset:-35%;pointer-events:none;
+  background:
+    radial-gradient(620px 420px at 18% 18%, rgba(45,212,191,.34), transparent 60%),
+    radial-gradient(720px 520px at 86% 12%, rgba(16,185,129,.30), transparent 60%),
+    radial-gradient(520px 520px at 62% 92%, rgba(245,196,81,.13), transparent 60%);
+  animation:heroDrift 16s ease-in-out infinite alternate}
+@keyframes heroDrift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.07)}}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.17) 1.2px, transparent 1.35px);background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse 92% 72% at 50% 38%, #000 25%, transparent 76%);
+  mask-image:radial-gradient(ellipse 92% 72% at 50% 38%, #000 25%, transparent 76%)}
+html.light .hero::after{background-image:radial-gradient(rgba(6,60,48,.20) 1.2px, transparent 1.35px)}
+.hero-inner{position:relative;z-index:1;width:min(880px,100%)}
+.hero .logo-badge{animation:hfade .7s var(--ease-out) both}
+.hero-title{font-size:clamp(2.05rem,6.4vw,3.55rem);font-weight:900;line-height:1.4;margin:16px 0 12px}
+.hw{display:inline-block;animation:hwUp .8s var(--ease-spring) both;animation-delay:calc(var(--i)*95ms)}
+@keyframes hwUp{from{opacity:0;transform:translateY(28px) rotate(2.5deg)}to{opacity:1;transform:none}}
+.hero-title .gold{color:var(--gold)}
+.hero-sub{color:var(--ink2);line-height:2;font-size:clamp(1rem,2.6vw,1.13rem);max-width:640px;margin:0 auto}
+.hfade{animation:hfade .7s var(--ease-out) both;animation-delay:var(--d,0s)}
+@keyframes hfade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:26px 0 4px}
+.btn.big{padding:13px 30px;font-size:1.07rem;border-radius:16px;min-height:52px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px auto 4px;max-width:740px}
+.hstat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:15px 8px 13px;backdrop-filter:blur(10px)}
+.hstat .n{font-size:1.75rem;font-weight:900;color:var(--acc2);font-family:var(--font-display);line-height:1.25}
+.hstat .l{color:var(--ink2);font-size:.8rem;font-weight:700;margin-top:2px}
+.hero-cap{color:var(--ink3);font-size:.78rem;margin-top:10px}
+.hero .feats{max-width:560px;margin:22px auto 0}
+.hero .land-note{max-width:640px;margin:16px auto 0}
+.hero .land-credit{max-width:640px;margin:20px auto 0}
+@media(max-width:560px){.hero-stats{grid-template-columns:repeat(2,1fr)}.hero{padding-top:40px}}
+
+/* ---------- Motion system (Framer-Motion style reveals) ---------- */
+.rv{opacity:0;transform:translateY(20px)}
+.rv.in{opacity:1;transform:none;transition:opacity .55s var(--ease-out),transform .65s var(--ease-spring)}
+section.page.on{animation:pageIn .45s var(--ease-out)}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.bar-row .bf{transition:width .7s var(--ease-out)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+  .hero::before{animation:none}
+}
 </style>
 </head>
 <body>
 
 <!-- ================= LANDING ================= -->
 <div id="landing">
-  <div class="land-card">
-    <div class="logo-badge">ن</div>
-    <span class="pill"><span class="dot"></span> منصة الأستاذ الرقمية — الطور الابتدائي</span>
-    <h1>نقاطي</h1>
-    <p class="lead">حجز نقاط الرقمنة بالإملاء الصوتي، تحليل النتائج، وتصدير ملفات الإكسال بهيئتها الأصلية — للسنوات من الأولى إلى الخامسة ابتدائي.</p>
-    <div class="feats">
-      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>إملاء صوتي</div>
-      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>تحليل ومخططات</div>
-      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 2h9l5 5v15H6z"/><path d="M9 12l6 6M15 12l-6 6"/></svg>إكسال آمن</div>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="logo-badge">ن</div>
+      <span class="pill"><span class="dot"></span> منصة الأستاذ الرقمية — الطور الابتدائي</span>
+      <h1 class="hero-title"><span class="hw" style="--i:0">احجز</span> <span class="hw" style="--i:1">نقاط</span> <span class="hw gold" style="--i:2">الرقمنة</span> <span class="hw" style="--i:3">بصوتك…</span> <span class="hw" style="--i:4">وحلّل</span> <span class="hw" style="--i:5">النتائج</span> <span class="hw" style="--i:6">في</span> <span class="hw" style="--i:7">ثوانٍ</span></h1>
+      <p class="hero-sub hfade" style="--d:.55s">«نقاطي» يحوّل حجز النقاط إلى إملاء صوتي بالعربية، يحسب المعدلات بالصيغة الرسمية، ويصدّر ملفات الإكسال بهيئة الرقمنة الأصلية — للسنوات من الأولى إلى الخامسة ابتدائي.</p>
+      <div class="hero-ctas hfade" style="--d:.7s">
+        <button class="btn big" id="enterBtn">ابدأ حجز النقاط ←</button>
+        <button class="btn big ghost" id="ctaImport">استيراد ملف الرقمنة</button>
+      </div>
+      <div class="hero-stats hfade" style="--d:.85s">
+        <div class="hstat"><div class="n" id="hsClasses">0</div><div class="l">قسم مسجّل</div></div>
+        <div class="hstat"><div class="n" id="hsStudents">0</div><div class="l">تلميذ</div></div>
+        <div class="hstat"><div class="n" id="hsPass">—</div><div class="l">نسبة النجاح</div></div>
+        <div class="hstat"><div class="n" id="hsAvg">—</div><div class="l">المعدل العام</div></div>
+      </div>
+      <div class="hero-cap hfade" style="--d:.9s">إحصائيات حيّة محسوبة من بياناتك المحفوظة على هذا الجهاز — الفصل الأول</div>
+      <div class="feats hfade" style="--d:1s">
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>إملاء صوتي</div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>تحليل ومخططات</div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 2h9l5 5v15H6z"/><path d="M9 12l6 6M15 12l-6 6"/></svg>إكسال آمن</div>
+      </div>
+      <div class="land-note hfade" style="--d:1.1s">تُحفظ بياناتك تلقائياً على جهازك عند كل تغيير وتُستعاد كاملة عند إعادة فتح التطبيق، مع نسخ احتياطية محلية لآخر 20 نسخة يمكنك استرجاع أيٍّ منها من صفحة الإعدادات.</div>
+      <div class="land-credit hfade" style="--d:1.2s">
+        من إعداد <b>الأستاذ غلوج يوسف</b> — ناظر التعليم الابتدائي<br/>
+        مدرسة 08 ماي 45 أولاد رشاش — ولاية خنشلة — السنة الدراسية 2026/2027<br/>
+        جميع الحقوق محفوظة © 2026
+      </div>
     </div>
-    <button class="btn block" id="enterBtn">الدخول إلى التطبيق ←</button>
-    <div class="land-note">تُحفظ بياناتك تلقائياً على جهازك عند كل تغيير وتُستعاد كاملة عند إعادة فتح التطبيق، مع نسخ احتياطية محلية لآخر 20 نسخة يمكنك استرجاع أيٍّ منها من صفحة الإعدادات.</div>
-    <div class="land-credit">
-      من إعداد <b>الأستاذ غلوج يوسف</b> — ناظر التعليم الابتدائي<br/>
-      مدرسة 08 ماي 45 أولاد رشاش — ولاية خنشلة — السنة الدراسية 2026/2027<br/>
-      جميع الحقوق محفوظة © 2026
-    </div>
-  </div>
+  </section>
 </div>
 
 <!-- ================= APP ================= -->
@@ -566,12 +636,21 @@ function distRows(values){
 }
 
 /* ================= Navigation ================= */
-$("enterBtn").addEventListener("click",function(){ $("landing").classList.add("hidden"); $("app").classList.remove("hidden"); renderAll(); window.scrollTo(0,0); });
-$("homeBtn").addEventListener("click",function(){ $("app").classList.add("hidden"); $("landing").classList.remove("hidden"); window.scrollTo(0,0); });
+function showPage(name){
+  document.querySelectorAll("nav.tabs button").forEach(function(x){x.classList.toggle("on",x.dataset.page===name);});
+  document.querySelectorAll("section.page").forEach(function(x){x.classList.toggle("on",x.id==="page-"+name);});
+}
+function enterApp(page){
+  $("landing").classList.add("hidden"); $("app").classList.remove("hidden");
+  if(page) showPage(page);
+  renderAll(); window.scrollTo(0,0);
+}
+$("enterBtn").addEventListener("click",function(){ enterApp("entry"); });
+$("ctaImport").addEventListener("click",function(){ enterApp("classes"); setTimeout(function(){ $("impFile").click(); },120); });
+$("homeBtn").addEventListener("click",function(){ $("app").classList.add("hidden"); $("landing").classList.remove("hidden"); renderHeroStats(); window.scrollTo(0,0); });
 $("tabs").addEventListener("click",function(e){
   var b=e.target.closest("button[data-page]"); if(!b) return;
-  document.querySelectorAll("nav.tabs button").forEach(function(x){x.classList.toggle("on",x===b);});
-  document.querySelectorAll("section.page").forEach(function(x){x.classList.toggle("on",x.id==="page-"+b.dataset.page);});
+  showPage(b.dataset.page);
   renderAll();
 });
 $("themeBtn").addEventListener("click",function(){ document.documentElement.classList.toggle("light"); });
@@ -584,6 +663,58 @@ function tick(){
   catch(e){ $("clockDate").textContent = d.toDateString(); }
 }
 tick(); setInterval(tick,20000);
+
+/* ================= Motion: scroll reveals + hero count-up ================= */
+var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+var rvObserver=null;
+function setupReveals(){
+  document.querySelectorAll("#app .panel, #app .stat").forEach(function(el){ el.classList.add("rv"); });
+  var els=document.querySelectorAll(".rv:not([data-rvb])");
+  if(!els.length) return;
+  if(reduceMotion || !("IntersectionObserver" in window)){
+    els.forEach(function(el){ el.setAttribute("data-rvb","1"); el.classList.add("in"); });
+    return;
+  }
+  if(!rvObserver){
+    rvObserver=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); rvObserver.unobserve(en.target); } });
+    },{threshold:.1, rootMargin:"0px 0px -5% 0px"});
+  }
+  var lastParent=null, idx=0;
+  els.forEach(function(el){
+    el.setAttribute("data-rvb","1");
+    if(el.parentElement!==lastParent){ lastParent=el.parentElement; idx=0; }
+    el.style.transitionDelay=Math.min(idx*70,560)+"ms"; idx++;
+    rvObserver.observe(el);
+  });
+}
+function countUp(el, target, decimals, suffix){
+  if(!el) return;
+  if(target==null||isNaN(target)){ el.textContent="—"; return; }
+  function show(v){ el.textContent=(decimals? v.toFixed(decimals) : String(Math.round(v)))+suffix; }
+  if(reduceMotion){ show(target); return; }
+  var start=null, dur=1050;
+  function step(ts){
+    if(!start) start=ts;
+    var p=Math.min(1,(ts-start)/dur), e=1-Math.pow(1-p,3);
+    show(target*e);
+    if(p<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function renderHeroStats(){
+  var term="1", nStudents=0, gens=[];
+  state.classes.forEach(function(c){
+    nStudents+=c.students.length;
+    c.students.forEach(function(st){ var g=studentGeneral(c.id,term,st.id); if(g!=null) gens.push(g); });
+  });
+  var avg=gens.length? gens.reduce(function(a,x){return a+x;},0)/gens.length : null;
+  var pass=gens.length? Math.round(gens.filter(function(v){return v>=10;}).length/gens.length*100) : null;
+  countUp($("hsClasses"), state.classes.length, 0, "");
+  countUp($("hsStudents"), nStudents, 0, "");
+  countUp($("hsPass"), pass, 0, "%");
+  countUp($("hsAvg"), avg, 2, "");
+}
 
 /* ================= Select fillers ================= */
 function fillClassSelect(sel, keep){
@@ -1151,9 +1282,11 @@ $("certBtn").addEventListener("click",function(){
 /* ================= Render all ================= */
 function renderAll(){
   renderDash(); renderClasses(); renderEntry(); renderAnalysis(); renderSettings();
+  setupReveals();
   save(false);
 }
 renderAll();
+renderHeroStats();
 if(restoredOnLoad){
   var lt=lsGet(LS_TIME_KEY);
   if(lt) $("saveInd").textContent="آخر حفظ: "+new Date(parseInt(lt,10)).toLocaleTimeString("ar-DZ",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
