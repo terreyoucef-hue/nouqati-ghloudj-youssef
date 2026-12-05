@@ -6,6 +6,13 @@
 <meta name="color-scheme" content="dark light" />
 <link rel="icon" href="data:," />
 <title>نقاطي – غلوج يوسف</title>
+<meta name="description" content="نقاطي – غلوج يوسف: منصة متابعة نقاط التلاميذ وحساب المعدلات في المدرسة الابتدائية، مع الإملاء الصوتي واستيراد ملفات Excel.">
+<meta property="og:title" content="نقاطي – غلوج يوسف">
+<meta property="og:description" content="نقاطي – غلوج يوسف: منصة متابعة نقاط التلاميذ وحساب المعدلات في المدرسة الابتدائية، مع الإملاء الصوتي واستيراد ملفات Excel.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_DZ">
+<meta property="og:url" content="https://terreyoucef-hue.github.io/nouqati-ghloudj-youssef/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "نقاطي – غلوج يوسف", "description": "نقاطي – غلوج يوسف: منصة متابعة نقاط التلاميذ وحساب المعدلات في المدرسة الابتدائية، مع الإملاء الصوتي واستيراد ملفات Excel.", "inLanguage": "ar", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "author": {"@type": "Person", "name": "الأستاذ غلوج يوسف"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -17,7 +24,7 @@
   --acc:#10b981; --acc2:#2dd4bf; --accsoft:rgba(16,185,129,.16);
   --gold:#f5c451; --red:#fb7185; --redsoft:rgba(251,113,133,.14);
   --card:#0a3d34; --input:rgba(0,0,0,.28); --shadow:0 18px 50px rgba(0,0,0,.45);
-  --grad:linear-gradient(135deg,#34d399,#0d9488);
+  --grad:linear-gradient(135deg,#0f766e,#0b6e4f);
   /* Design tokens (unified system) */
   --font-display:'Cairo',system-ui,sans-serif;
   --font-body:'IBM Plex Sans Arabic','Cairo',system-ui,sans-serif;
@@ -29,9 +36,9 @@
 }
 html.light{
   --bg:#e9f5f0; --bg2:#d8ece3; --panel:#ffffff; --panel2:#f2f8f5;
-  --line:#cfe3da; --ink:#0c2b24; --ink2:#3d5a51; --ink3:#6b8a80;
+  --line:#cfe3da; --ink:#0c2b24; --ink2:#3d5a51; --ink3:#55706a;
   --acc:#0d9488; --acc2:#0f766e; --accsoft:rgba(13,148,136,.12);
-  --gold:#b8860b; --red:#e11d48; --redsoft:rgba(225,29,72,.08);
+  --gold:#8a6408; --red:#d31a42; --redsoft:rgba(225,29,72,.08);
   --card:#ffffff; --input:#f4faf7; --shadow:0 14px 40px rgba(6,60,48,.14);
 }
 *{box-sizing:border-box}
@@ -71,7 +78,7 @@ h1,h2,h3{margin:0;font-family:var(--font-display)}
 .btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
 .btn.ghost:hover{box-shadow:none}
 .btn.small{padding:6px 14px;font-size:.88rem;min-height:2.75rem;border-radius:11px}
-.btn.danger{background:linear-gradient(135deg,#f43f5e,#e11d48)}
+.btn.danger{background:linear-gradient(135deg,#d61f47,#c81a3f)}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
 .land-note{color:var(--ink3);font-size:.78rem;margin-top:14px}
 .land-credit{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);color:var(--ink2);font-size:.85rem;line-height:1.9}
@@ -211,6 +218,16 @@ section.page.on{animation:pageIn .45s var(--ease-out)}
   .rv{opacity:1;transform:none}
   .hero::before{animation:none}
 }
+</style>
+<style>
+/* Group C — انتقالات وعناصر واجهة أصلية (لا تغيّر أي وظيفة) */
+button,.btn,.mini-btn,.icon-btn,.icobtn,.btn-line,.btn-green,.btn-gold,.btn-sm{transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease,filter .18s ease}
+button:hover,.btn:hover{filter:brightness(1.07)}
+.card{transition:transform .18s ease,box-shadow .18s ease;animation:gcFade .45s ease}
+.card:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@keyframes gcFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -477,7 +494,8 @@ section.page.on{animation:pageIn .45s var(--ease-out)}
 
   <div class="foot">
     من إعداد الأستاذ غلوج يوسف — ناظر التعليم الابتدائي — مدرسة 08 ماي 45 أولاد رشاش، ولاية خنشلة<br/>
-    جميع الحقوق محفوظة © 2026
+    جميع الحقوق محفوظة © 2026<br/>
+    من إعداد الأستاذ غلوج يوسف ناظر التعليم الابتدائي مدرسة 08 ماي 45 أولاد رشاش ولاية خنشلة جميع الحقوق محفوظة 2026
   </div>
 </div>
 
